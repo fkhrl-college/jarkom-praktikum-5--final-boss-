@@ -1,0 +1,1 @@
+nginx -c /root/nginx.conf -g 'daemon off;'

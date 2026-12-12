@@ -391,7 +391,11 @@ PasswordAuthentication yes
 EOF
 ```
 
-Lalu ganti password root sesuai device.
+Lalu ganti password root sesuai device. Dan jalankan:
+
+```bash
+/usr/sbin/sshd -D -f /root/sshd_config
+```
 
 ## Set Router DNS Nameserver
 
