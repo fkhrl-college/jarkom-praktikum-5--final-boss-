@@ -32,7 +32,7 @@ add address=192.190.2.163/27 comment=SW-Backbone interface=ether5 network=\
 /ip dhcp-client
 add interface=ether1 name=client1
 /ip dhcp-server lease
-add address=192.190.2.135 comment="Static Yan" mac-address=02:42:29:3D:24:00 \
+add address=192.190.2.135 comment="Static Yan" mac-address=00:0c:29:fb:bf:0b \
     server=dhcp-lan
 /ip dhcp-server network
 add address=192.190.2.0/25 comment="LAN Laterano" dns-server=192.190.2.135 \
