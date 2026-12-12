@@ -535,8 +535,58 @@ ping -c 3 1.1.1.1
 
 Semuanya gagal
 
-# Export RSC
+# Cara Export RSC File ke device kita
+
+1. Export File Router
+
+```bash
+/export file=R1 # menjadi R1.rsc
+```
+
+2. Hubungkan salah satu router ke NAT, misal di sini adalah R1.
+3. Transfer semua file konfig ke R1 dengan cara:
+
+```bash
+/tool fetch address=<ip_R1_ether_selain_lan_sembarang> mode=sftp upload=yes user=admin password=<password_R1> src-path=R3.rsc dst-path=R3.rsc
+```
+
+Pada router lain. <br>
+
+Contoh: R1 ether2 (Link R1-R2) untuk transfer dari R2, no password, jalankan ini pada R2:
 
 ```bash
 /tool fetch address=192.190.2.201 mode=sftp upload=yes user=admin password="" src-path=R2.rsc dst-path=R2.rsc
 ```
+
+Lalu cek pada R1, pastikan R2.rsc sudah ada:
+
+```bash
+/file print
+```
+
+4. Setelah semua config file pada R1, transfer ke GNS3 VM dengan menjalankan script ini pada GNS3 VM:
+
+```bash
+# test 1 file misal R1.rsc
+scp admin@<ip_ether_R1_ke_Nat>:R1.rsc /home/gns3
+```
+
+Contoh: di sini ether4 R1 terhubung ke NAT mendapat IP `192.168.122.16` maka di GNS3 VM:
+
+```bash
+scp admin@192.168.122.16:R1.rsc /home/gns3
+```
+
+5. Transfer ke host dengan scp:
+
+```bash
+scp "gns3@<ip_vm>:/home/gns3/*.rsc" /path/to/folder
+```
+
+Misal IP GNS3 VM aku `192.168.17.129` dan aku simpan di current working dir, maka:
+
+```bash
+scp "gns3@192.168.17.129:/home/gns3/*.rsc" .
+```
+
+Selesai.
