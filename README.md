@@ -534,3 +534,9 @@ ping -c 3 1.1.1.1
 ```
 
 Semuanya gagal
+
+# Export RSC
+
+```bash
+/tool fetch address=192.190.2.201 mode=sftp upload=yes user=admin password="" src-path=R2.rsc dst-path=R2.rsc
+```
